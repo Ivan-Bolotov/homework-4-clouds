@@ -1,0 +1,27 @@
+1. Load balancer: both backends
+
+Count Name
+----- ----
+    8 Hello from hw4-web-67a
+    8 Hello from hw4-web-67b
+
+2. Direct requests from hv4-wm-67
+hv4-wm-67
+10.67.230.231 port 8080
+curl: (28) Connection timed out after 3002 milliseconds
+curl exit code: 28
+10.67.228.229 port 8080
+curl: (28) Connection timed out after 3002 milliseconds
+curl exit code: 28
+
+Stop hw4-web on hw4-web-67a
+inactive
+
+Load balancer after the health check
+
+Count Name
+----- ----
+   16 Hello from hw4-web-67b
+
+Restore hw4-web on hw4-web-67a
+active
